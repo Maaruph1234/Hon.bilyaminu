@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bilyaminu Bawale – Sardaunan Matasan Kabi | Argungu/Augie 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --navy: #0a1628;
+    --blue: #1340a0;
+    --blue-mid: #1a52c8;
+    --gold: #c9a227;
+    --gold-light: #e8c84a;
+    --green: #1a7a3c;
+    --white: #ffffff;
+    --offwhite: #f8f6f0;
+    --gray: #6b7280;
+    --light-gray: #e8eaf0;
+    --text: #1a1a2e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+  h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+  /* ── NAVBAR ── */
+  #navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: transparent; transition: all 0.4s ease; padding: 1.2rem 0; }
+  #navbar.scrolled { background: var(--navy); padding: 0.8rem 0; box-shadow: 0 4px 24px rgba(0,0,0,0.3); }
+  .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+  .nav-logo-icon { width: 42px; height: 42px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1.1rem; color: var(--navy); flex-shrink: 0; }
+  .nav-logo-text { color: white; line-height: 1.1; }
+  .nav-logo-text strong { font-size: 0.95rem; display: block; font-weight: 700; }
+  .nav-logo-text span { font-size: 0.72rem; color: var(--gold); letter-spacing: 0.05em; }
+  .apc-nav-badge { display: inline-flex; align-items: center; background: transparent; border: none; padding: 0; }
+  .apc-nav-badge img { width: 52px; height: 52px; object-fit: contain; vertical-align: middle; filter: drop-shadow(0 0 6px rgba(255,255,255,0.2)); }
+  .nav-links { display: flex; align-items: center; gap: 1.8rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.88rem; font-weight: 500; letter-spacing: 0.02em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy) !important; padding: 0.55rem 1.3rem; border-radius: 50px; font-weight: 700 !important; transition: transform 0.2s, box-shadow 0.2s !important; }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(201,162,39,0.5); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: white; border-radius: 2px; transition: all 0.3s; }
+  .mobile-menu { display: none; position: fixed; inset: 0; background: var(--navy); z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: white; text-decoration: none; font-size: 1.5rem; font-family: 'Playfair Display', serif; transition: color 0.2s; }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; color: white; font-size: 1.8rem; cursor: pointer; }
+
+  /* ── HERO ── */
+  #hero { min-height: 100vh; position: relative; display: flex; flex-direction: column; align-items: stretch; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #0a1628 0%, #1340a0 60%, #0d2a6e 100%); }
+  .hero-pattern { position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 50%, rgba(201,162,39,0.12) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(26,122,60,0.1) 0%, transparent 50%), url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+
+  /* APC logo watermark — low opacity like lottie overlay technique */
+  .apc-watermark { position: absolute; right: -80px; bottom: 60px; width: 540px; height: 540px; opacity: 0.08; pointer-events: none; z-index: 1; animation: apcFloat 8s ease-in-out infinite; }
+  .apc-watermark img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(100%) brightness(20) contrast(0.8); display: block; }
+  @keyframes apcFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(1.5deg); } }
+
+  .hero-main { flex: 1; display: flex; align-items: center; position: relative; z-index: 2; }
+  .hero-content { max-width: 1200px; margin: 0 auto; padding: 7rem 1.5rem 3rem; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .hero-left { animation: fadeInUp 0.9s ease both; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(201,162,39,0.15); border: 1px solid rgba(201,162,39,0.4); color: var(--gold-light); padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .hero-title { font-size: clamp(2.5rem, 5vw, 4rem); color: white; line-height: 1.1; margin-bottom: 1.2rem; }
+  .hero-title .accent { color: var(--gold); }
+  .hero-subtitle { font-size: 1.05rem; color: rgba(255,255,255,0.75); line-height: 1.7; margin-bottom: 2rem; max-width: 480px; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+
+  /* Social icons */
+  .hero-socials { display: flex; align-items: center; gap: 1rem; margin-top: 1.8rem; flex-wrap: wrap; }
+  .hero-socials-label { color: rgba(255,255,255,0.4); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; white-space: nowrap; }
+  .hero-socials-icons { display: flex; gap: 0.55rem; }
+  .hero-social-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.92rem; text-decoration: none; color: white; border: 1.5px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.07); transition: transform 0.22s, box-shadow 0.22s, background 0.22s, border-color 0.22s; }
+  .hero-social-btn:hover { transform: translateY(-3px) scale(1.1); border-color: transparent; }
+  .hero-social-btn.fb:hover { background: #1877f2; box-shadow: 0 6px 18px rgba(24,119,242,0.55); }
+  .hero-social-btn.x:hover  { background: #111; box-shadow: 0 6px 18px rgba(0,0,0,0.6); border-color: rgba(255,255,255,0.15); }
+  .hero-social-btn.ig:hover  { background: radial-gradient(circle at 30% 110%, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); box-shadow: 0 6px 18px rgba(220,39,67,0.5); }
+  .hero-social-btn.wa:hover  { background: #25d366; box-shadow: 0 6px 18px rgba(37,211,102,0.5); }
+
+  /* Candidate card */
+  .hero-right { display: flex; justify-content: center; animation: fadeInUp 0.9s ease 0.2s both; }
+  .candidate-card { background: rgba(255,255,255,0.06); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; padding: 2rem; text-align: center; max-width: 320px; width: 100%; }
+  .candidate-photo { width: 160px; height: 160px; border-radius: 50%; margin: 0 auto 1rem; border: 4px solid var(--gold); overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 32px rgba(201,162,39,0.3); background: linear-gradient(135deg, var(--blue-mid), var(--navy)); }
+  .candidate-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .candidate-name { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: white; margin-bottom: 0.2rem; }
+  .candidate-title { color: var(--gold); font-size: 0.8rem; font-weight: 600; margin-bottom: 0.6rem; letter-spacing: 0.05em; text-transform: uppercase; }
+  .apc-card-badge { display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; padding: 0.3rem 0; margin-bottom: 0.75rem; }
+  .apc-card-badge img { width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(255,255,255,0.15)); }
+  .candidate-sub { font-size: 0.8rem; color: rgba(255,255,255,0.55); line-height: 1.5; margin-bottom: 0.5rem; }
+  .candidate-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1rem; }
+  .stat-box { background: rgba(255,255,255,0.06); border-radius: 12px; padding: 0.75rem 0.5rem; }
+  .stat-num { font-size: 1.4rem; font-weight: 700; color: var(--gold); display: block; }
+  .stat-label { font-size: 0.68rem; color: rgba(255,255,255,0.55); letter-spacing: 0.04em; }
+
+  /* Countdown */
+  .countdown-bar { background: rgba(201,162,39,0.1); border-top: 1px solid rgba(201,162,39,0.2); padding: 1rem 0; position: relative; z-index: 2; }
+  .countdown-inner { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1.5rem; }
+  .countdown-label { color: var(--gold); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .countdown-units { display: flex; gap: 1.2rem; }
+  .countdown-unit { text-align: center; }
+  .countdown-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: white; display: block; line-height: 1; }
+  .countdown-sub { font-size: 0.62rem; color: rgba(255,255,255,0.5); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ── BUTTONS ── */
+  .btn-primary { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); padding: 0.85rem 1.8rem; border-radius: 50px; font-weight: 700; font-size: 0.93rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: transform 0.2s, box-shadow 0.2s; border: none; cursor: pointer; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,162,39,0.4); }
+  .btn-outline { border: 2px solid rgba(255,255,255,0.5); color: white; padding: 0.85rem 1.8rem; border-radius: 50px; font-weight: 600; font-size: 0.93rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.2s; cursor: pointer; background: transparent; }
+  .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+  .btn-green { background: linear-gradient(135deg, var(--green), #22a04e); color: white; padding: 0.85rem 1.8rem; border-radius: 50px; font-weight: 700; font-size: 0.93rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: transform 0.2s, box-shadow 0.2s; border: none; cursor: pointer; }
+  .btn-green:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,122,60,0.4); }
+  .btn-full { width: 100%; justify-content: center; }
+  .btn-dark { background: var(--navy); color: white; padding: 0.85rem 2rem; border-radius: 50px; font-weight: 700; font-size: 0.93rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: transform 0.2s; border: none; cursor: pointer; }
+  .btn-dark:hover { transform: translateY(-2px); }
+  .btn-white { background: white; color: var(--navy); padding: 0.85rem 2rem; border-radius: 50px; font-weight: 700; font-size: 0.93rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: transform 0.2s; border: none; cursor: pointer; }
+  .btn-white:hover { transform: translateY(-2px); }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 1.5rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-tag { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--blue); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .section-tag::before { content: ''; width: 28px; height: 3px; background: linear-gradient(90deg, var(--gold), var(--blue)); border-radius: 2px; }
+  .section-title { font-size: clamp(1.9rem, 4vw, 2.8rem); color: var(--navy); line-height: 1.15; margin-bottom: 1rem; }
+  .section-sub { color: var(--gray); font-size: 1.02rem; line-height: 1.7; max-width: 580px; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--offwhite); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4rem; align-items: center; }
+  .about-photo-wrap { position: relative; }
+  .about-photo { width: 100%; aspect-ratio: 3/4; border-radius: 20px; background: linear-gradient(145deg, var(--blue), var(--navy)); overflow: hidden; box-shadow: 0 24px 64px rgba(19,64,160,0.25); }
+  .about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .about-badge { position: absolute; bottom: -1.5rem; right: -1.5rem; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); padding: 1rem 1.5rem; border-radius: 16px; text-align: center; box-shadow: 0 8px 24px rgba(201,162,39,0.35); font-weight: 700; }
+  .about-badge strong { font-size: 1.8rem; display: block; font-family: 'Playfair Display', serif; }
+  .about-badge span { font-size: 0.75rem; }
+  .about-quote { background: white; border-left: 4px solid var(--gold); padding: 1.2rem 1.5rem; border-radius: 0 12px 12px 0; margin: 1.5rem 0; font-style: italic; color: var(--navy); font-size: 1.02rem; line-height: 1.7; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+  .achievements { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin: 1.2rem 0; }
+  .achievements li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.93rem; color: var(--text); }
+  .achievements li i { color: var(--green); margin-top: 3px; flex-shrink: 0; }
+
+  /* ── ISSUES ── */
+  #issues { background: white; }
+  .issues-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .issue-card { border-radius: 20px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.07); transition: transform 0.3s, box-shadow 0.3s; background: white; border: 1px solid var(--light-gray); }
+  .issue-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.12); }
+  .issue-card-header { padding: 1.5rem; display: flex; align-items: center; gap: 1rem; }
+  .issue-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+  .issue-card-body { padding: 0 1.5rem 1.5rem; }
+  .issue-section { margin-bottom: 0.8rem; }
+  .issue-section-label { font-size: 0.71rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.25rem; }
+  .issue-section p { font-size: 0.87rem; color: var(--gray); line-height: 1.6; }
+  .issue-impact { margin-top: 1rem; padding: 0.75rem; border-radius: 10px; font-size: 0.84rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; }
+  .i1 .issue-card-header { background: linear-gradient(135deg, #e8f4fd, #d6eaf8); } .i1 .issue-icon { background: #1340a0; color: white; } .i1 .issue-impact { background: #e8f4fd; color: #1340a0; } .i1 .issue-section-label { color: #1340a0; }
+  .i2 .issue-card-header { background: linear-gradient(135deg, #fff8e1, #fdebd0); } .i2 .issue-icon { background: #c9a227; color: white; } .i2 .issue-impact { background: #fff8e1; color: #a07d10; } .i2 .issue-section-label { color: #a07d10; }
+  .i3 .issue-card-header { background: linear-gradient(135deg, #fdecea, #fad4d4); } .i3 .issue-icon { background: #c0392b; color: white; } .i3 .issue-impact { background: #fdecea; color: #c0392b; } .i3 .issue-section-label { color: #c0392b; }
+  .i4 .issue-card-header { background: linear-gradient(135deg, #e9f7ef, #d5f5e3); } .i4 .issue-icon { background: #1a7a3c; color: white; } .i4 .issue-impact { background: #e9f7ef; color: #1a7a3c; } .i4 .issue-section-label { color: #1a7a3c; }
+  .i5 .issue-card-header { background: linear-gradient(135deg, #f5eef8, #e8d5f5); } .i5 .issue-icon { background: #7d3c98; color: white; } .i5 .issue-impact { background: #f5eef8; color: #7d3c98; } .i5 .issue-section-label { color: #7d3c98; }
+
+  /* ── GET INVOLVED ── */
+  #involved { background: var(--offwhite); }
+  .involved-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; }
+  .form-card { background: white; border-radius: 20px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+  .form-card h3 { font-size: 1.4rem; color: var(--navy); margin-bottom: 0.5rem; }
+  .form-card > p { color: var(--gray); font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--navy); margin-bottom: 0.4rem; }
+  .form-group input, .form-group select { width: 100%; padding: 0.75rem 1rem; border: 1.5px solid var(--light-gray); border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 0.92rem; outline: none; transition: border-color 0.2s; background: white; }
+  .form-group input:focus, .form-group select:focus { border-color: var(--blue); }
+  .events-list { display: flex; flex-direction: column; gap: 1rem; }
+  .event-item { background: white; border-radius: 14px; padding: 1.2rem; display: flex; gap: 1rem; align-items: flex-start; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-left: 4px solid var(--blue); }
+  .event-date { background: var(--blue); color: white; border-radius: 10px; padding: 0.6rem 0.8rem; text-align: center; min-width: 56px; flex-shrink: 0; }
+  .event-date strong { font-size: 1.4rem; display: block; font-family: 'Playfair Display', serif; line-height: 1; }
+  .event-date span { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .event-info h4 { font-size: 0.93rem; color: var(--navy); margin-bottom: 0.25rem; }
+  .event-info p { font-size: 0.81rem; color: var(--gray); }
+  .wa-btn { display: inline-flex; align-items: center; gap: 0.75rem; background: #25d366; color: white; padding: 0.85rem 1.5rem; border-radius: 50px; font-weight: 700; font-size: 0.93rem; text-decoration: none; margin-top: 1.2rem; transition: transform 0.2s, box-shadow 0.2s; }
+  .wa-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.4); }
+
+  /* ── DONATE ── */
+  #donate { background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%); }
+  #donate .section-title { color: white; }
+  #donate .section-sub { color: rgba(255,255,255,0.7); }
+  #donate .section-tag { color: var(--gold); }
+  #donate .section-tag::before { background: var(--gold); }
+  .donate-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .donate-info > p { color: rgba(255,255,255,0.7); line-height: 1.7; font-size: 0.93rem; }
+  .fund-uses { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1.5rem; }
+  .fund-use { display: flex; align-items: center; gap: 0.75rem; font-size: 0.87rem; color: rgba(255,255,255,0.75); }
+  .fund-use i { color: var(--gold); }
+  .bank-box { margin-top: 2rem; padding: 1.5rem; background: rgba(255,255,255,0.06); border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); }
+  .bank-box p { color: rgba(255,255,255,0.55); font-size: 0.8rem; margin-bottom: 0.4rem; }
+  .bank-box strong { color: white; font-size: 1.05rem; display: block; margin-bottom: 0.2rem; }
+  .bank-box span { color: var(--gold); font-weight: 600; font-size: 0.92rem; }
+  .donate-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; padding: 2.5rem; backdrop-filter: blur(10px); }
+  .donate-card h3 { color: white; font-size: 1.3rem; margin-bottom: 0.4rem; }
+  .donate-card > p { color: rgba(255,255,255,0.55); font-size: 0.87rem; }
+  .amount-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 1.5rem 0; }
+  .amount-btn { background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.15); color: white; padding: 0.9rem; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+  .amount-btn:hover, .amount-btn.active { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+  .dark-input { width: 100%; padding: 0.9rem 1rem; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.15); border-radius: 12px; color: white; font-size: 0.93rem; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.2s; margin-bottom: 1rem; }
+  .dark-input::placeholder { color: rgba(255,255,255,0.4); }
+  .dark-input:focus { border-color: var(--gold); }
+
+  /* ── NEWS ── */
+  #news { background: white; }
+  .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .news-card { border-radius: 16px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.07); transition: transform 0.3s; border: 1px solid var(--light-gray); }
+  .news-card:hover { transform: translateY(-4px); }
+  .news-img { height: 200px; background: linear-gradient(135deg, var(--blue), var(--navy)); position: relative; overflow: hidden; }
+  .news-img img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; display: block; }
+  .news-tag { position: absolute; top: 1rem; left: 1rem; background: var(--gold); color: var(--navy); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 50px; }
+  .news-body { padding: 1.5rem; }
+  .news-date { font-size: 0.78rem; color: var(--gray); margin-bottom: 0.5rem; }
+  .news-body h3 { font-size: 1.02rem; color: var(--navy); margin-bottom: 0.5rem; line-height: 1.4; }
+  .news-body p { font-size: 0.86rem; color: var(--gray); line-height: 1.6; }
+  .news-read { color: var(--blue); font-weight: 600; font-size: 0.84rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.75rem; }
+  .news-read:hover { color: var(--gold); }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--offwhite); }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .testi-card { background: white; border-radius: 20px; padding: 2rem; box-shadow: 0 4px 16px rgba(0,0,0,0.07); position: relative; }
+  .testi-card::before { content: '\201C'; font-family: 'Playfair Display', serif; font-size: 5rem; color: var(--gold); opacity: 0.15; position: absolute; top: 0.5rem; left: 1.5rem; line-height: 1; }
+  .testi-text { font-size: 0.93rem; color: var(--text); line-height: 1.7; margin-bottom: 1.5rem; font-style: italic; }
+  .testi-person { display: flex; align-items: center; gap: 0.75rem; }
+  .testi-avatar { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--navy)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.1rem; flex-shrink: 0; }
+  .testi-info strong { display: block; font-size: 0.9rem; color: var(--navy); }
+  .testi-info span { font-size: 0.77rem; color: var(--gray); }
+  .stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 0.25rem; }
+
+  /* ── CTA BANNER ── */
+  #cta-banner { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, #d4a82a 100%); padding: 4rem 1.5rem; text-align: center; }
+  #cta-banner h2 { font-size: clamp(2rem, 4vw, 3rem); color: var(--navy); margin-bottom: 1rem; }
+  #cta-banner p { color: rgba(10,22,40,0.75); font-size: 1.02rem; margin-bottom: 2rem; }
+  .cta-btns { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+
+  /* ── ASK ── */
+  #ask { background: white; }
+  .ask-wrap { background: linear-gradient(135deg, var(--navy), var(--blue)); border-radius: 24px; padding: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .ask-left h2 { color: white; font-size: 2rem; margin-bottom: 0.75rem; }
+  .ask-left p { color: rgba(255,255,255,0.7); line-height: 1.7; }
+  .ask-contacts { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 2rem; }
+  .ask-contact-item { display: flex; align-items: center; gap: 0.75rem; color: rgba(255,255,255,0.7); font-size: 0.87rem; }
+  .ask-contact-item i { color: var(--gold); width: 16px; }
+  .ask-form { display: flex; flex-direction: column; gap: 1rem; }
+  .ask-form input, .ask-form textarea { background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 0.9rem 1rem; color: white; font-family: 'DM Sans', sans-serif; font-size: 0.92rem; outline: none; transition: border-color 0.2s; }
+  .ask-form input::placeholder, .ask-form textarea::placeholder { color: rgba(255,255,255,0.4); }
+  .ask-form input:focus, .ask-form textarea:focus { border-color: var(--gold); }
+  .ask-form textarea { resize: vertical; min-height: 100px; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--navy); color: rgba(255,255,255,0.7); padding: 4rem 1.5rem 2rem; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-logo { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; text-decoration: none; }
+  .footer-logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-weight: 900; color: var(--navy); font-size: 1rem; flex-shrink: 0; }
+  .footer-logo-text { color: white; }
+  .footer-logo-text strong { font-size: 0.9rem; display: block; }
+  .footer-logo-text span { font-size: 0.7rem; color: var(--gold); }
+  .footer-brand p { font-size: 0.87rem; line-height: 1.7; max-width: 280px; }
+  .social-links { display: flex; gap: 0.75rem; margin-top: 1.2rem; }
+  .social-link { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.85rem; transition: all 0.2s; }
+  .social-link:hover { background: var(--gold); color: var(--navy); }
+  .social-link.sl-fb:hover { background: #1877f2; color: white; }
+  .social-link.sl-x:hover  { background: #111; color: white; }
+  .social-link.sl-ig:hover { background: radial-gradient(circle at 30% 110%, #f09433, #dc2743, #bc1888); color: white; }
+  .social-link.sl-wa:hover { background: #25d366; color: white; }
+  .footer-col h4 { color: white; font-size: 0.88rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: 0.05em; text-transform: uppercase; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.86rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-contact-list { display: flex; flex-direction: column; gap: 0.7rem; }
+  .footer-contact-item { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.86rem; }
+  .footer-contact-item i { color: var(--gold); margin-top: 2px; flex-shrink: 0; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+  .footer-bottom p { font-size: 0.81rem; }
+  .gold { color: var(--gold); }
+
+  /* ── FLOATING WHATSAPP ── */
+  .wa-float { position: fixed; bottom: 2rem; right: 2rem; z-index: 900; background: #25d366; color: white; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,0.5); transition: transform 0.3s; animation: pulse 2s infinite; }
+  .wa-float:hover { transform: scale(1.1); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); } 50% { box-shadow: 0 4px 32px rgba(37,211,102,0.8); } }
+  .fade-in { opacity: 1; transform: translateY(0); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.animate { opacity: 0; transform: translateY(24px); }
+  .fade-in.animate.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── APC PARTY STRIP ── */
+  #apc-strip {
+    background: linear-gradient(135deg, #003d1f 0%, #005a2b 50%, #003d1f 100%);
+    border-top: 3px solid var(--gold);
+    border-bottom: 3px solid var(--gold);
+    padding: 1.2rem 1.5rem;
+  }
+  .apc-strip-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: center; gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .apc-strip-logo {
+    width: 110px; height: 110px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+    flex-shrink: 0;
+  }
+  .apc-strip-text {
+    text-align: center; display: flex; flex-direction: column; gap: 0.3rem;
+  }
+  .apc-strip-tag {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .apc-strip-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: white; font-weight: 700;
+  }
+  @media (max-width: 600px) {
+    .apc-strip-logo { width: 80px; height: 80px; }
+    .apc-strip-inner { gap: 1.2rem; }
+  }
+
+  /* ── SUCCESS ── */
+  .success-msg { background: #d4edda; color: #155724; padding: 0.75rem 1rem; border-radius: 10px; font-size: 0.87rem; font-weight: 600; margin-top: 0.75rem; display: none; }
+  .success-msg.show { display: block; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-content { grid-template-columns: 1fr; text-align: center; }
+    .hero-btns { justify-content: center; }
+    .hero-socials { justify-content: center; }
+    .hero-subtitle { margin: 0 auto 2rem; }
+    .hero-right { margin-top: 2rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-badge { right: 1rem; bottom: -1rem; }
+    .involved-grid { grid-template-columns: 1fr; }
+    .donate-layout { grid-template-columns: 1fr; }
+    .ask-wrap { grid-template-columns: 1fr; padding: 2rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .apc-watermark { width: 280px; height: 280px; right: -20px; bottom: 80px; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 4rem 1.2rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .amount-grid { grid-template-columns: 1fr 1fr; }
+    .countdown-units { gap: 0.8rem; }
+    .countdown-num { font-size: 1.4rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .apc-nav-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/2348000000000" class="wa-float" target="_blank" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">&times;</button>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#issues" onclick="toggleMenu()">Issues</a>
+  <a href="#involved" onclick="toggleMenu()">Get Involved</a>
+  <a href="#donate" onclick="toggleMenu()">Donate</a>
+  <a href="#news" onclick="toggleMenu()">News</a>
+  <a href="#ask" onclick="toggleMenu()">Ask Bilyaminu</a>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <div class="nav-logo-icon">BB</div>
+      <div class="nav-logo-text">
+        <strong>Hon. Bilyaminu Bawale</strong>
+        <span>Argungu / Augie 2027</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#issues">Issues</a></li>
+      <li><a href="#involved">Get Involved</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#donate" class="nav-cta">Donate Now</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+
+  <!-- APC watermark — faded background logo like lottie overlay technique -->
+  <div class="apc-watermark" aria-hidden="true">
+    <img src="apc.png" alt="">
+  </div>
+
+  <div class="hero-main">
+    <div class="hero-content">
+
+      <!-- LEFT -->
+      <div class="hero-left">
+        <div class="hero-badge"><i class="fas fa-star"></i> Sardaunan Matasan Kabi</div>
+        <h1 class="hero-title">A Better Future<br>Starts <span class="accent">Now.</span></h1>
+        <p class="hero-subtitle">
+          Bilyaminu Bawale is running for the Federal House of Representatives under the Argungu/Augie Constituency — bringing strong leadership, youth empowerment, and real solutions to the people of Kebbi State.
+        </p>
+        <div class="hero-btns">
+          <a href="#involved" class="btn-primary"><i class="fas fa-hands-helping"></i> Join the Movement</a>
+          <a href="#involved" class="btn-outline"><i class="fas fa-user-plus"></i> Volunteer</a>
+          <a href="#donate" class="btn-green"><i class="fas fa-heart"></i> Donate</a>
+        </div>
+        <!-- Social Icons -->
+        <div class="hero-socials">
+          <span class="hero-socials-label">Follow the Campaign</span>
+          <div class="hero-socials-icons">
+            <a href="https://facebook.com" target="_blank" class="hero-social-btn fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://x.com" target="_blank" class="hero-social-btn x" title="X (Twitter)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" class="hero-social-btn ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/2348000000000" target="_blank" class="hero-social-btn wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT — Candidate Card -->
+      <div class="hero-right">
+        <div class="candidate-card">
+          <div class="candidate-photo">
+            <img src="pa.jpeg" alt="Bilyaminu Bawale">
+          </div>
+          <div class="candidate-name">Hon. Bilyaminu Bawale</div>
+          <div class="candidate-title">Sardaunan Matasan Kabi</div>
+          <p class="candidate-sub">Federal House of Representatives<br>Argungu / Augie Constituency</p>
+          <div class="candidate-stats">
+            <div class="stat-box"><span class="stat-num">10K+</span><span class="stat-label">Supporters</span></div>
+            <div class="stat-box"><span class="stat-num">2</span><span class="stat-label">LGAs</span></div>
+            <div class="stat-box"><span class="stat-num">15+</span><span class="stat-label">Yrs Service</span></div>
+            <div class="stat-box"><span class="stat-num">500+</span><span class="stat-label">Volunteers</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Countdown -->
+  <div class="countdown-bar">
+    <div class="countdown-inner">
+      <span class="countdown-label"><i class="fas fa-clock"></i>&nbsp; Election Countdown</span>
+      <div class="countdown-units">
+        <div class="countdown-unit"><span class="countdown-num" id="cd-days">000</span><span class="countdown-sub">Days</span></div>
+        <div class="countdown-unit"><span class="countdown-num" id="cd-hrs">00</span><span class="countdown-sub">Hours</span></div>
+        <div class="countdown-unit"><span class="countdown-num" id="cd-min">00</span><span class="countdown-sub">Mins</span></div>
+        <div class="countdown-unit"><span class="countdown-num" id="cd-sec">00</span><span class="countdown-sub">Secs</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ APC PARTY STRIP ═══════════════ -->
+<div id="apc-strip">
+  <div class="apc-strip-inner">
+    <img src="apc.png" alt="All Progressives Congress" class="apc-strip-logo">
+    <div class="apc-strip-text">
+      <span class="apc-strip-tag">APC Candidate</span>
+      <span class="apc-strip-name">Hon. Bilyaminu Bawale — Argungu / Augie Federal Constituency</span>
+    </div>
+    <img src="apc.png" alt="All Progressives Congress" class="apc-strip-logo">
+  </div>
+</div>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-photo-wrap fade-in">
+        <div class="about-photo">
+          <img src="pa.jpeg" alt="Bilyaminu Bawale">
+        </div>
+        <div class="about-badge"><strong>2027</strong><span>Federal Rep. Race</span></div>
+      </div>
+      <div class="fade-in">
+        <div class="section-tag">About the Candidate</div>
+        <h2 class="section-title">Hon. Bilyaminu Bawale</h2>
+        <p style="color:var(--blue);font-weight:600;margin-bottom:1rem;font-size:0.95rem;">Sardaunan Matasan Kabi &nbsp;|&nbsp; Candidate for Federal House of Representatives<br>Argungu / Augie Constituency, Kebbi State</p>
+        <p style="color:var(--gray);line-height:1.8;font-size:0.93rem;margin-bottom:1rem;">Bilyaminu Bawale is a passionate community leader, visionary youth champion, and dedicated public servant who has spent over a decade working tirelessly to improve the lives of people across the Argungu/Augie constituency. Honoured with the prestigious title of <strong>Sardaunan Matasan Kabi</strong>, he has consistently been a voice for the voiceless — championing economic inclusion, quality education, and security for all.</p>
+        <p style="color:var(--gray);line-height:1.8;font-size:0.93rem;margin-bottom:1.5rem;">A grassroots organiser with deep roots in both Argungu and Augie LGAs, Bilyaminu combines his lived experience with a clear policy vision to bring meaningful, lasting change to the Federal House of Representatives.</p>
+        <div class="about-quote">
+          "We have the talent, we have the land, and we have the people. What our constituency needs now is representation with integrity, courage, and a genuine commitment to serve."
+          <br><strong style="font-style:normal;font-size:0.82rem;color:var(--blue);margin-top:0.5rem;display:block;">— Bilyaminu Bawale</strong>
+        </div>
+        <h4 style="color:var(--navy);margin-bottom:0.75rem;font-size:1rem;">Key Achievements</h4>
+        <ul class="achievements">
+          <li><i class="fas fa-check-circle"></i> Founded the Matasan Kabi Youth Development Initiative, empowering 2,000+ youth</li>
+          <li><i class="fas fa-check-circle"></i> Facilitated construction of boreholes and solar streetlights in 12 communities</li>
+          <li><i class="fas fa-check-circle"></i> Awarded Sardaunan Matasan Kabi for outstanding leadership and community service</li>
+          <li><i class="fas fa-check-circle"></i> Established scholarship programs supporting 300+ students annually</li>
+          <li><i class="fas fa-check-circle"></i> Led peaceful conflict-resolution dialogues across Argungu and Augie LGAs</li>
+          <li><i class="fas fa-check-circle"></i> Partnered with NGOs to bring healthcare outreach to 50+ rural communities</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ KEY ISSUES ═══════════════ -->
+<section id="issues">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto;" class="fade-in">
+      <div class="section-tag" style="justify-content:center;">Our Manifesto</div>
+      <h2 class="section-title">What We Stand For</h2>
+      <p class="section-sub">Real problems demand real solutions. Here is what Bilyaminu Bawale will deliver for Argungu/Augie constituency.</p>
+    </div>
+    <div class="issues-grid">
+      <div class="issue-card i1 fade-in">
+        <div class="issue-card-header"><div class="issue-icon"><i class="fas fa-chart-line"></i></div><h3 style="font-size:1.1rem;color:var(--navy)">Economy &amp; Jobs</h3></div>
+        <div class="issue-card-body">
+          <div class="issue-section"><div class="issue-section-label">The Problem</div><p>High unemployment, especially among youth, and limited access to capital for small businesses and farmers.</p></div>
+          <div class="issue-section"><div class="issue-section-label">Our Solution</div><p>Establish a constituency micro-credit fund, attract agribusiness investments, and create an SME support desk in Argungu and Augie.</p></div>
+          <div class="issue-impact"><i class="fas fa-bolt" style="color:#1340a0"></i> 5,000+ new jobs created within 2 years</div>
+        </div>
+      </div>
+      <div class="issue-card i2 fade-in">
+        <div class="issue-card-header"><div class="issue-icon"><i class="fas fa-graduation-cap"></i></div><h3 style="font-size:1.1rem;color:var(--navy)">Education</h3></div>
+        <div class="issue-card-body">
+          <div class="issue-section"><div class="issue-section-label">The Problem</div><p>Dilapidated school infrastructure, shortage of qualified teachers, and high out-of-school children rates across LGAs.</p></div>
+          <div class="issue-section"><div class="issue-section-label">Our Solution</div><p>Sponsor legislation for federal constituency development fund allocation to schools, and launch a teachers incentive scheme.</p></div>
+          <div class="issue-impact"><i class="fas fa-bolt" style="color:#a07d10"></i> 20 schools rehabilitated, 1,000 scholarships annually</div>
+        </div>
+      </div>
+      <div class="issue-card i3 fade-in">
+        <div class="issue-card-header"><div class="issue-icon"><i class="fas fa-shield-alt"></i></div><h3 style="font-size:1.1rem;color:var(--navy)">Security</h3></div>
+        <div class="issue-card-body">
+          <div class="issue-section"><div class="issue-section-label">The Problem</div><p>Banditry, kidnapping, and farmer-herder conflicts continue to displace communities and cripple economic activity.</p></div>
+          <div class="issue-section"><div class="issue-section-label">Our Solution</div><p>Advocate for increased security personnel, modern surveillance equipment, and a grassroots intelligence network led by community leaders.</p></div>
+          <div class="issue-impact"><i class="fas fa-bolt" style="color:#c0392b"></i> Zero displacement zones and safer markets</div>
+        </div>
+      </div>
+      <div class="issue-card i4 fade-in">
+        <div class="issue-card-header"><div class="issue-icon"><i class="fas fa-fist-raised"></i></div><h3 style="font-size:1.1rem;color:var(--navy)">Youth Empowerment</h3></div>
+        <div class="issue-card-body">
+          <div class="issue-section"><div class="issue-section-label">The Problem</div><p>Youth make up 60% of the constituency but have little access to skills training, internships, or political participation.</p></div>
+          <div class="issue-section"><div class="issue-section-label">Our Solution</div><p>Establish a Youth Innovation Hub in Argungu, partner with NITDA for digital skills training, and create a Youth Parliamentary Forum.</p></div>
+          <div class="issue-impact"><i class="fas fa-bolt" style="color:#1a7a3c"></i> 3,000 youth trained in tech and entrepreneurship</div>
+        </div>
+      </div>
+      <div class="issue-card i5 fade-in">
+        <div class="issue-card-header"><div class="issue-icon"><i class="fas fa-heartbeat"></i></div><h3 style="font-size:1.1rem;color:var(--navy)">Healthcare</h3></div>
+        <div class="issue-card-body">
+          <div class="issue-section"><div class="issue-section-label">The Problem</div><p>Rural health centres lack drugs, equipment, and personnel — forcing residents to travel far for basic medical care.</p></div>
+          <div class="issue-section"><div class="issue-section-label">Our Solution</div><p>Secure federal funding for PHC upgrades, deploy mobile health clinics to remote villages, and sponsor a free maternal health bill.</p></div>
+          <div class="issue-impact"><i class="fas fa-bolt" style="color:#7d3c98"></i> 30 PHCs upgraded, free maternal care for all women</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ GET INVOLVED ═══════════════ -->
+<section id="involved">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-tag">Get Involved</div>
+      <h2 class="section-title">Be Part of the Change</h2>
+      <p class="section-sub">Your voice, time, and energy can make all the difference. Join thousands already working to elect Bilyaminu Bawale.</p>
+    </div>
+    <div class="involved-grid">
+      <div class="fade-in">
+        <div class="form-card">
+          <h3>Volunteer Sign Up</h3>
+          <p>Join our ground team and help spread the message in your ward or LGA.</p>
+          <div class="form-group"><label>Full Name</label><input type="text" placeholder="Enter your full name" id="vol-name"></div>
+          <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com" id="vol-email"></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+234 000 000 0000" id="vol-phone"></div>
+          <div class="form-group">
+            <label>I want to</label>
+            <select id="vol-role">
+              <option value="">Select a role</option>
+              <option>General Volunteer</option>
+              <option>Ward Coordinator</option>
+              <option>LGA Coordinator</option>
+              <option>Youth Ambassador</option>
+              <option>Women's Mobiliser</option>
+              <option>Social Media Volunteer</option>
+            </select>
+          </div>
+          <button class="btn-primary btn-full" onclick="submitVolunteer()"><i class="fas fa-paper-plane"></i> Submit My Details</button>
+          <div class="success-msg" id="vol-success">✓ Thank you! Our team will contact you soon.</div>
+        </div>
+        <a href="https://wa.me/2348000000000?text=I%20want%20to%20join%20the%20Bawale%20movement" class="wa-btn" target="_blank"><i class="fab fa-whatsapp fa-lg"></i> Join Our WhatsApp Group</a>
+      </div>
+      <div class="fade-in">
+        <h3 style="font-size:1.3rem;color:var(--navy);margin-bottom:1.2rem;">Upcoming Events</h3>
+        <div class="events-list">
+          <div class="event-item"><div class="event-date"><strong>15</strong><span>Apr</span></div><div class="event-info"><h4>Grand Campaign Rally – Argungu Town Square</h4><p><i class="fas fa-map-marker-alt" style="color:var(--blue);margin-right:4px"></i>Argungu, Kebbi State &nbsp;|&nbsp; 10:00 AM</p></div></div>
+          <div class="event-item"><div class="event-date"><strong>22</strong><span>Apr</span></div><div class="event-info"><h4>Youth Forum – "Future of Argungu/Augie"</h4><p><i class="fas fa-map-marker-alt" style="color:var(--blue);margin-right:4px"></i>Augie Modern School Hall &nbsp;|&nbsp; 2:00 PM</p></div></div>
+          <div class="event-item"><div class="event-date"><strong>01</strong><span>May</span></div><div class="event-info"><h4>Women's Empowerment Summit</h4><p><i class="fas fa-map-marker-alt" style="color:var(--blue);margin-right:4px"></i>Argungu Community Hall &nbsp;|&nbsp; 9:00 AM</p></div></div>
+          <div class="event-item"><div class="event-date"><strong>10</strong><span>May</span></div><div class="event-info"><h4>Free Medical Outreach &amp; Voter Education</h4><p><i class="fas fa-map-marker-alt" style="color:var(--blue);margin-right:4px"></i>Multiple wards, Augie LGA &nbsp;|&nbsp; 8:00 AM</p></div></div>
+          <div class="event-item"><div class="event-date"><strong>20</strong><span>May</span></div><div class="event-info"><h4>Business Community Roundtable</h4><p><i class="fas fa-map-marker-alt" style="color:var(--blue);margin-right:4px"></i>Argungu Civic Centre &nbsp;|&nbsp; 11:00 AM</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ DONATE ═══════════════ -->
+<section id="donate">
+  <div class="container">
+    <div class="donate-layout">
+      <div class="donate-info fade-in">
+        <div class="section-tag">Support the Campaign</div>
+        <h2 class="section-title">Your Support Fuels This Movement</h2>
+        <p>Every naira donated goes directly to reaching more voters, organising community events, and spreading the message of hope and change across the constituency.</p>
+        <div class="fund-uses">
+          <div class="fund-use"><i class="fas fa-check-circle"></i> Voter education and outreach programmes</div>
+          <div class="fund-use"><i class="fas fa-check-circle"></i> Campaign materials and logistics</div>
+          <div class="fund-use"><i class="fas fa-check-circle"></i> Community events and rallies</div>
+          <div class="fund-use"><i class="fas fa-check-circle"></i> Youth and women mobilisation</div>
+          <div class="fund-use"><i class="fas fa-check-circle"></i> Digital campaign and media outreach</div>
+        </div>
+        <div class="bank-box">
+          <p>Bank Transfer</p>
+          <strong>Bawale 2027 Campaign Fund</strong>
+          <span>0123456789 &nbsp;·&nbsp; First Bank Nigeria</span>
+        </div>
+      </div>
+      <div class="fade-in">
+        <div class="donate-card">
+          <h3>Make a Donation</h3>
+          <p>Choose an amount or enter a custom one.</p>
+          <div class="amount-grid">
+            <button class="amount-btn active" onclick="selectAmount(this)">&#x20A6;1,000</button>
+            <button class="amount-btn" onclick="selectAmount(this)">&#x20A6;5,000</button>
+            <button class="amount-btn" onclick="selectAmount(this)">&#x20A6;10,000</button>
+            <button class="amount-btn" onclick="selectAmount(this)">&#x20A6;25,000</button>
+            <button class="amount-btn" onclick="selectAmount(this)">&#x20A6;50,000</button>
+            <button class="amount-btn" onclick="selectAmount(this)">&#x20A6;100,000</button>
+          </div>
+          <input type="number" class="dark-input" placeholder="Or enter custom amount (&#x20A6;)" id="custom-amount">
+          <input type="text" class="dark-input" placeholder="Your Full Name" id="donor-name">
+          <button class="btn-primary btn-full" onclick="submitDonate()"><i class="fas fa-heart"></i> Donate to the Campaign</button>
+          <div class="success-msg" id="donate-success" style="background:rgba(255,255,255,0.1);color:var(--gold-light)">&#x2713; Thank you for your support! We'll be in touch.</div>
+          <p style="color:rgba(255,255,255,0.35);font-size:0.73rem;text-align:center;margin-top:1rem;"><i class="fas fa-lock" style="margin-right:4px"></i> Secure and transparent. All donations publicly disclosed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ NEWS ═══════════════ -->
+<section id="news">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;" class="fade-in">
+      <div><div class="section-tag">Campaign Updates</div><h2 class="section-title">Latest News</h2></div>
+      <a href="#" style="color:var(--blue);font-weight:600;text-decoration:none;font-size:0.9rem;">View All Updates &rarr;</a>
+    </div>
+    <div class="news-grid">
+      <div class="news-card fade-in">
+        <div class="news-img"><img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600&q=80" alt="Rally"><span class="news-tag">Campaign</span></div>
+        <div class="news-body">
+          <div class="news-date"><i class="fas fa-calendar-alt" style="margin-right:4px;color:var(--blue)"></i> March 10, 2027</div>
+          <h3>Thousands Turn Out for Opening Rally in Argungu</h3>
+          <p>In a show of overwhelming support, thousands of constituents gathered at the Argungu Town Square to formally launch the Bawale 2027 campaign.</p>
+          <a href="#" class="news-read">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="news-card fade-in">
+        <div class="news-img"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80" alt="Education"><span class="news-tag">Policy</span></div>
+        <div class="news-body">
+          <div class="news-date"><i class="fas fa-calendar-alt" style="margin-right:4px;color:var(--blue)"></i> February 28, 2027</div>
+          <h3>Bawale Unveils Comprehensive Education Manifesto</h3>
+          <p>The candidate outlined a bold plan to rehabilitate 20 schools, fund 1,000 scholarships per year, and attract teacher incentive grants from federal allocation.</p>
+          <a href="#" class="news-read">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="news-card fade-in">
+        <div class="news-img"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80" alt="Health"><span class="news-tag">Community</span></div>
+        <div class="news-body">
+          <div class="news-date"><i class="fas fa-calendar-alt" style="margin-right:4px;color:var(--blue)"></i> February 15, 2027</div>
+          <h3>Free Health Outreach Reaches 8 Villages in Augie LGA</h3>
+          <p>Campaign volunteers and medical professionals partnered to provide free checkups, medications, and health education to over 2,500 residents.</p>
+          <a href="#" class="news-read">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+<section id="testimonials">
+  <div class="container">
+    <div style="text-align:center;max-width:580px;margin:0 auto;" class="fade-in">
+      <div class="section-tag" style="justify-content:center;">Testimonials</div>
+      <h2 class="section-title">Voices of Support</h2>
+      <p class="section-sub">Hear from constituents, community leaders, and youth across Argungu and Augie LGAs.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fade-in">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testi-text">"Bilyaminu is not just a politician — he is one of us. He came to our village twice during flooding last year and helped organise relief. That is the kind of leader Argungu/Augie deserves in Abuja."</p>
+        <div class="testi-person"><div class="testi-avatar">AM</div><div class="testi-info"><strong>Alhaji Musa Abdullahi</strong><span>Village Head, Zamare Ward, Argungu</span></div></div>
+      </div>
+      <div class="testi-card fade-in">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testi-text">"As a young woman and new voter, I was never interested in politics. But hearing Bawale speak about education and women's rights made me believe that change is truly possible. He speaks our language."</p>
+        <div class="testi-person"><div class="testi-avatar">FA</div><div class="testi-info"><strong>Fatima Abubakar</strong><span>Student, Augie Government Science School</span></div></div>
+      </div>
+      <div class="testi-card fade-in">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testi-text">"I have watched Bilyaminu serve this community for years without asking for anything in return. His dedication to the Matasan Kabi youth initiative alone has transformed hundreds of young lives. He has my full endorsement."</p>
+        <div class="testi-person"><div class="testi-avatar">IB</div><div class="testi-info"><strong>Isa Bello, Esq.</strong><span>Business Leader &amp; Community Patron, Argungu</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CTA BANNER ═══════════════ -->
+<section id="cta-banner">
+  <div class="container">
+    <h2>The Change You Want<br>Starts With You</h2>
+    <p>Join thousands of constituents who are ready for real leadership. Don't watch from the sidelines.</p>
+    <div class="cta-btns">
+      <a href="#involved" class="btn-dark"><i class="fas fa-hands-helping"></i> Join Now</a>
+      <a href="#donate" class="btn-dark"><i class="fas fa-heart"></i> Donate</a>
+      <a href="#involved" class="btn-white"><i class="fas fa-user-plus"></i> Volunteer</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ASK THE CANDIDATE ═══════════════ -->
+<section id="ask">
+  <div class="container">
+    <div class="ask-wrap fade-in">
+      <div class="ask-left">
+        <div style="color:var(--gold);font-weight:700;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.75rem;">Direct Line</div>
+        <h2>Ask Bilyaminu</h2>
+        <p>Have a question for the candidate? Submit it here. Bilyaminu personally reviews submissions and responds to selected questions through the campaign's social media and newsletters.</p>
+        <div class="ask-contacts">
+          <div class="ask-contact-item"><i class="fas fa-envelope"></i> campaign@bilyaminubawale.ng</div>
+          <div class="ask-contact-item"><i class="fas fa-phone"></i> +234 800 000 0000</div>
+          <div class="ask-contact-item"><i class="fas fa-map-marker-alt"></i> Campaign HQ, Argungu, Kebbi State</div>
+        </div>
+      </div>
+      <div class="ask-form">
+        <input type="text" placeholder="Your Full Name" id="ask-name">
+        <input type="text" placeholder="Your Ward / LGA" id="ask-ward">
+        <textarea placeholder="Your question for Bilyaminu Bawale..." id="ask-question"></textarea>
+        <button class="btn-primary" onclick="submitAsk()"><i class="fas fa-paper-plane"></i> Submit Your Question</button>
+        <div class="success-msg" id="ask-success" style="background:rgba(255,255,255,0.1);color:var(--gold-light)">&#x2713; Thank you! Your question has been received.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="footer-logo">
+          <div class="footer-logo-icon">BB</div>
+          <div class="footer-logo-text"><strong>Bilyaminu Bawale</strong><span>Argungu / Augie 2027</span></div>
+        </a>
+        <p>Working for a prosperous, secure, and educated Argungu/Augie Constituency. Together, we can build the future our communities deserve.</p>
+        <div class="social-links">
+          <a href="https://facebook.com" target="_blank" class="social-link sl-fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://x.com" target="_blank" class="social-link sl-x" title="X">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" class="social-link sl-ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/2348000000000" target="_blank" class="social-link sl-wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#about">About Bilyaminu</a></li>
+          <li><a href="#issues">Key Issues</a></li>
+          <li><a href="#involved">Get Involved</a></li>
+          <li><a href="#donate">Donate</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#ask">Ask the Candidate</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Issues</h4>
+        <ul class="footer-links">
+          <li><a href="#issues">Economy &amp; Jobs</a></li>
+          <li><a href="#issues">Education</a></li>
+          <li><a href="#issues">Security</a></li>
+          <li><a href="#issues">Youth Empowerment</a></li>
+          <li><a href="#issues">Healthcare</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-list">
+          <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> Campaign HQ, Argungu, Kebbi State, Nigeria</div>
+          <div class="footer-contact-item"><i class="fas fa-phone"></i> +234 800 000 0000</div>
+          <div class="footer-contact-item"><i class="fas fa-envelope"></i> campaign@bilyaminubawale.ng</div>
+          <div class="footer-contact-item"><i class="fab fa-whatsapp"></i> Join WhatsApp Campaign Group</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2027 <span class="gold">Bilyaminu Bawale Campaign</span>. All rights reserved. Paid for by the Bawale 2027 Campaign Fund.</p>
+      <p style="color:rgba(255,255,255,0.35);">Authorized by Bilyaminu Bawale, Candidate for Federal House of Representatives, Argungu/Augie.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(f => observer.observe(f));
+
+  // Countdown — target Feb 27, 2027
+  const electionDate = new Date('2027-02-27T08:00:00');
+  function updateCountdown() {
+    const diff = electionDate - new Date();
+    if (diff <= 0) { document.getElementById('cd-days').textContent = '000'; return; }
+    document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(3, '0');
+    document.getElementById('cd-hrs').textContent  = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+    document.getElementById('cd-min').textContent  = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+    document.getElementById('cd-sec').textContent  = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Donation amount
+  function selectAmount(btn) {
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('custom-amount').value = '';
+  }
+
+  // Volunteer form
+  function submitVolunteer() {
+    const n = document.getElementById('vol-name').value.trim();
+    const e = document.getElementById('vol-email').value.trim();
+    const p = document.getElementById('vol-phone').value.trim();
+    if (!n || !e || !p) { alert('Please fill in all required fields.'); return; }
+    const msg = document.getElementById('vol-success');
+    msg.classList.add('show');
+    ['vol-name','vol-email','vol-phone'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('vol-role').value = '';
+    setTimeout(() => msg.classList.remove('show'), 5000);
+  }
+
+  // Donate form
+  function submitDonate() {
+    const n = document.getElementById('donor-name').value.trim();
+    if (!n) { alert('Please enter your name.'); return; }
+    const msg = document.getElementById('donate-success');
+    msg.classList.add('show');
+    document.getElementById('donor-name').value = '';
+    document.getElementById('custom-amount').value = '';
+    setTimeout(() => msg.classList.remove('show'), 5000);
+  }
+
+  // Ask form
+  function submitAsk() {
+    const n = document.getElementById('ask-name').value.trim();
+    const q = document.getElementById('ask-question').value.trim();
+    if (!n || !q) { alert('Please enter your name and question.'); return; }
+    const msg = document.getElementById('ask-success');
+    msg.classList.add('show');
+    ['ask-name','ask-ward','ask-question'].forEach(id => document.getElementById(id).value = '');
+    setTimeout(() => msg.classList.remove('show'), 5000);
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
